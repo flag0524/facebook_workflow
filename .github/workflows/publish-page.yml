@@ -5,10 +5,13 @@ on:
   push:
     branches: [main]
     paths: [content_plan.json]
-  # 매일 06:00 KST(21:00 UTC): 콘텐츠 뱅크(plans/*.json)에서 예약 창(28일) 안에
+  # 매일 06:00 KST: 콘텐츠 뱅크(plans/*.json)에서 예약 창(28일) 안에
   # 새로 들어온 건만 예약 등록한다. 이미 등록된 건은 state.json으로 건너뛴다
+  # 2026-12-04: 비활성화 후 재활성화된 워크플로는 cron 값 변경 커밋 전까지 예약이 재등록되지 않아
+  # 동일 시각(06:00 KST)을 timezone 명시 cron으로 다시 커밋한다(GitHub 문서: scheduled workflow 재등록 절차)
   schedule:
-    - cron: "0 21 * * *"
+    - timezone: "Asia/Seoul"
+      cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       cycle:
